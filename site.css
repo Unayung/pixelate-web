@@ -1,0 +1,141 @@
+/* The game's own bench: dark timber, parchment, pieces cut from its interface at three times their size. */
+@font-face { font-family: "Cubic 11"; src: url(art/cubic11.woff2) format("woff2"); font-display: swap; }
+
+:root {
+    --ink: #1a1423; --hole: #24151f; --wood: #3b2530; --beam: #7a5050;
+    --paper: #f2e3c0; --light: #f6ecd2; --mute: #c9a98a; --brown: #6b4a34; --gold: #ffd04d;
+    --pixel: "Cubic 11", monospace;
+    --read: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:lang(zh-Hant) { --read: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+:lang(ja) { --read: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+
+html[data-l="en"] body [lang]:not([lang="en"]),
+html[data-l="zh"] body [lang]:not([lang="zh-Hant"]),
+html[data-l="ja"] body [lang]:not([lang="ja"]) { display: none; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--hole); color: var(--light); font: 18px/1.65 var(--read); }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+h2, h3, legend, .btn { font-family: var(--pixel); font-weight: 400; }
+h2 { font-size: 36px; line-height: 1.25; text-wrap: balance; }
+h3 { font-size: 36px; line-height: 1.2; }
+h2 + p { margin-top: 14px; max-width: 62ch; }
+a { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* pieces */
+.btn {
+    display: inline-block; padding: 7px 16px 9px; border: 6px solid transparent; border-image: url(art/button.png) 6 fill / 6px;
+    background: none; color: var(--light); font-size: 24px; line-height: 1.25; text-decoration: none; text-align: center; cursor: pointer; image-rendering: pixelated;
+}
+.btn:hover { color: var(--gold); }
+.btn:active, .btn[aria-pressed="true"], .btn[aria-current] { border-image-source: url(art/button-down.png); color: var(--gold); }
+.btn.hot { border-image-source: url(art/button-hot.png); color: var(--gold); }
+.btn.small { padding: 1px 8px 3px; }
+.btn:disabled { color: var(--mute); cursor: default; opacity: .6; }
+.paper { border: solid transparent; border-width: 6px 18px 12px 6px; border-image: url(art/paper.png) 6 18 12 6 fill / 6px 18px 12px 6px; color: var(--wood); padding: 22px 14px 18px 24px; image-rendering: pixelated; }
+.tray { display: inline-flex; border: solid transparent; border-width: 6px 3px 3px 6px; border-image: url(art/tray.png) 6 3 3 6 fill / 6px 3px 3px 6px; image-rendering: pixelated; }
+.shot { width: 100%; height: auto; border: 6px solid var(--ink); }
+
+/* the picture at the top is 480 x 155 art pixels and only ever grows by whole steps */
+.hero { position: relative; height: 465px; background: #2a5a55 url(art/hero.png) 42% 100% / 1440px 465px no-repeat; image-rendering: pixelated; }
+@media (min-width: 1441px) { .hero { height: 620px; background-size: 1920px 620px; background-position: 50% 100%; } }
+@media (min-width: 1921px) { .hero { height: 775px; background-size: 2400px 775px; } }
+@media (min-width: 2401px) { .hero { background-size: 3840px 1240px; background-position: 50% 70%; } }
+.top { position: absolute; inset: 16px 20px auto; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.langs { display: flex; gap: 6px; }
+.hero h1 { position: absolute; left: max(20px, 50% - 560px); bottom: -46px; width: min(640px, 100% - 40px); z-index: 1; }
+
+.intro { background: var(--wood); padding: 92px 0 60px; position: relative; }
+.intro::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: url(art/rail.png) repeat-x; }
+.intro .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+.lead { font-size: 25px; line-height: 1.6; }
+.facts { margin-top: 20px; color: var(--mute); }
+.get { display: grid; gap: 10px; }
+
+.bench { padding: 88px 0; }
+.bench .wrap { display: grid; grid-template-columns: 5fr 6fr; grid-template-areas: "say stage" "sockets stage" "sockets result"; column-gap: 56px; }
+.say { grid-area: say; }
+.stage {
+    grid-area: stage; position: relative; height: 348px; overflow: hidden; border: 21px solid transparent; border-image: url(art/board.png) 21 / 21px;
+    background: url(art/ground.png) -330px -250px / 1536px 864px padding-box; image-rendering: pixelated;
+}
+#tower { position: absolute; bottom: 36px; left: calc(50% + 11px); width: 120px; }
+#carpenter { position: absolute; bottom: 30px; left: calc(50% - 139px); width: 156px; height: 192px; background: url(art/carpenter.png) 0 0 / 468px 192px; }
+.sockets { grid-area: sockets; margin-top: 30px; }
+fieldset { border: 0; padding: 0; margin-bottom: 20px; min-width: 0; }
+legend { font-size: 24px; padding: 0 0 6px; color: var(--mute); }
+.tray label { position: relative; display: block; padding: 8px; cursor: pointer; }
+.tray img { width: 60px; height: 60px; image-rendering: pixelated; }
+.tray input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.tray label:hover { background: #4a2c2a; }
+.tray label:has(:checked) { box-shadow: inset 0 0 0 3px var(--gold); }
+.tray label:has(:focus-visible) { outline: 3px solid var(--light); outline-offset: 2px; }
+.result p { margin-top: 6px; }
+.result { grid-area: result; margin-top: 14px; min-height: 132px; }
+
+.camera { background: var(--wood); padding: 88px 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 14px; }
+
+.pair { padding: 88px 0; }
+.pair .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.pair h2 { margin-top: 24px; }
+
+.support { background: var(--wood); padding: 100px 0 88px; position: relative; }
+.support::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: url(art/rail.png) repeat-x; image-rendering: pixelated; }
+.support .wrap { display: grid; grid-template-columns: 1.7fr 1fr; gap: 56px; align-items: start; }
+details { border-top: 3px solid #d9c193; padding: 13px 0; }
+details:first-of-type { margin-top: 16px; }
+summary { font-weight: 650; cursor: pointer; }
+details p { margin-top: 8px; max-width: 64ch; }
+.paper :focus-visible { outline-color: var(--brown); }
+.contact .btn { display: block; margin-top: 12px; }
+.contact p + .btn { margin-top: 24px; }
+.mail { margin-top: 14px; color: var(--mute); font-size: 16px; }
+
+footer { background: var(--ink); padding: 26px 0; font-size: 16px; color: var(--mute); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+
+@media (max-width: 860px) {
+    body { font-size: 17px; }
+    .hero { height: 310px; background-size: 960px 310px; background-position: 40% 100%; }
+    .hero h1 { bottom: -20px; }
+    .intro { padding: 58px 0 44px; }
+    .intro .wrap, .pair .wrap, .support .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .lead { font-size: 20px; }
+    .bench, .camera, .pair { padding: 56px 0; }
+    .support { padding: 68px 0 56px; }
+    .bench .wrap { grid-template-columns: 1fr; grid-template-areas: "say" "stage" "result" "sockets"; }
+    .stage { margin-top: 24px; }
+    .result { min-height: 0; }
+    h2, h3 { font-size: 24px; }
+    .btn { font-size: 24px; }
+    .btn.small { font-size: 18px; padding: 1px 4px 3px; }
+    .top { gap: 6px; inset: 12px 14px auto; }
+    .langs { gap: 4px; }
+    .tray label { padding: 6px; }
+}
+
+@media (max-width: 380px) { .btn.small { padding-inline: 0; } .langs { gap: 2px; } }
+
+/* the privacy policy is one long sheet */
+.policy { padding: 40px 0 72px; }
+.policy .wrap { width: min(860px, 100% - 40px); }
+.policy .top { position: static; margin-bottom: 24px; }
+.policy .paper { padding: 30px 22px 30px 34px; }
+.policy h1 { font: 400 36px/1.25 var(--pixel); }
+.policy h2 { font-size: 24px; margin: 34px 0 8px; }
+.policy h3 { font-size: 24px; margin-bottom: 6px; }
+.policy p + p { margin-top: 12px; }
+.policy ul { margin: 10px 0; padding-left: 24px; }
+.policy .paper a { color: #8a2f1c; }
+.policy h2 + p { max-width: none; margin-top: 0; }
+.policy .content { display: none; }
+.policy .content.active { display: block; }
+.policy .highlight-box { margin-top: 24px; padding: 18px 20px; background: #e6d3a6; }
+.policy .last-updated { color: var(--brown); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

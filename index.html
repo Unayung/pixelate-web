@@ -1,562 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIXELATE TD - Support</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #333;
-        }
-
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 1200px;
-            width: 100%;
-            padding: 40px;
-            animation: fadeIn 0.5s ease-in;
-            display: flex;
-            gap: 40px;
-            align-items: flex-start;
-        }
-
-        .content-column {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .screenshot-column {
-            width: 350px;
-            flex-shrink: 0;
-            position: sticky;
-            top: 20px;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .logo {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
-
-        .game-preview {
-            text-align: center;
-        }
-
-        .game-preview img {
-            width: 100%;
-            height: auto;
-            border-radius: 20px;
-            /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); */
-            transition: transform 0.3s;
-        }
-
-        .game-preview img:hover {
-            transform: scale(1.02);
-        }
-
-        h1 {
-            font-size: 32px;
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #666;
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-
-        .section {
-            margin-bottom: 30px;
-        }
-
-        .section-title {
-            font-size: 20px;
-            color: #333;
-            margin-bottom: 15px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title::before {
-            content: '';
-            width: 4px;
-            height: 20px;
-            background: #667eea;
-            border-radius: 2px;
-        }
-
-        .contact-info {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid #e9ecef;
-        }
-
-        .contact-item:last-child {
-            border-bottom: none;
-        }
-
-        .contact-icon {
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            background: #667eea;
-            color: white;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .contact-details {
-            flex: 1;
-        }
-
-        .contact-label {
-            font-size: 12px;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-
-        .contact-value {
-            font-size: 16px;
-            color: #333;
-        }
-
-        .contact-value a {
-            color: #667eea;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .contact-value a:hover {
-            color: #764ba2;
-            text-decoration: underline;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
-        .app-store-section {
-            text-align: center;
-            margin: 30px 0;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 12px;
-        }
-
-        .app-store-section p {
-            margin-bottom: 15px;
-            color: #666;
-            font-weight: 500;
-        }
-
-        .store-badges {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .store-badge {
-            display: inline-block;
-            transition: transform 0.3s;
-        }
-
-        .store-badge:hover {
-            transform: translateY(-3px);
-        }
-
-        .store-badge img {
-            height: 50px;
-            width: auto;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #e9ecef;
-            color: #666;
-            font-size: 14px;
-        }
-
-        .language-selector {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .language-btn {
-            padding: 8px 16px;
-            background: #f8f9fa;
-            border: 2px solid transparent;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .language-btn:hover {
-            background: #e9ecef;
-        }
-
-        .language-btn.active {
-            background: #667eea;
-            color: white;
-            border-color: #667eea;
-        }
-
-        .content {
-            display: none;
-        }
-
-        .content.active {
-            display: block;
-        }
-
-        @media (max-width: 900px) {
-            .container {
-                flex-direction: column;
-                padding: 30px 20px;
-            }
-
-            .screenshot-column {
-                width: 100%;
-                max-width: 350px;
-                margin: 0 auto;
-                position: static;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-
-            .logo {
-                font-size: 36px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelate TD</title>
+<meta name="description" content="Tower defense with a carpenter. Any two materials make a new tower, and their order matters. On Steam, iPhone and iPad.">
+<meta property="og:title" content="Pixelate TD">
+<meta property="og:description" content="Tower defense with a carpenter. Any two materials make a new tower, and their order matters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unayung.github.io/pixelate-web/">
+<meta property="og:image" content="https://unayung.github.io/pixelate-web/art/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24151f">
+<link rel="icon" href="art/icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <div class="container">
-        <div class="content-column">
-            <div class="header">
-                <div class="logo">🏰</div>
-                <h1>PIXELATE TD</h1>
-            </div>
+<!-- Every text stands here once per language: en, zh-Hant, ja. The style sheet shows the chosen one. -->
 
-            <div class="language-selector">
-                <button class="language-btn active" onclick="switchLanguage('en')">English</button>
-                <button class="language-btn" onclick="switchLanguage('zh')">中文</button>
-                <button class="language-btn" onclick="switchLanguage('ja')">日本語</button>
-            </div>
+<header class="hero">
+    <nav class="top">
+        <a class="btn small" href="#support"><span lang="en">Support</span><span lang="zh-Hant">支援</span><span lang="ja">サポート</span></a>
+        <span class="langs">
+            <a class="btn small" href="?lang=en" data-lang="en">English</a>
+            <a class="btn small" href="?lang=zh" data-lang="zh">中文</a>
+            <a class="btn small" href="?lang=ja" data-lang="ja">日本語</a>
+        </span>
+    </nav>
+    <h1><img src="art/logo.webp" width="1280" height="210" alt="Pixelate TD"></h1>
+</header>
 
-        <!-- English Content -->
-        <div class="content active" id="content-en">
-            <p class="subtitle">Need help? We're here to support you!</p>
-
-            <div class="section">
-                <div class="section-title">Contact Information</div>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-details">
-                            <div class="contact-label">Email Support</div>
-                            <div class="contact-value">
-                                <a href="mailto:unayung@gmail.com">unayung@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💬</div>
-                        <div class="contact-details">
-                            <div class="contact-label">GitHub Issues</div>
-                            <div class="contact-value">
-                                <a href="https://github.com/unayung/pixelate-web/issues" target="_blank">Report a Bug</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="app-store-section">
-                <p>🎮 Download PIXELATE TD</p>
-                <div class="store-badges">
-                    <a href="https://apps.apple.com/app/6754314391" class="store-badge" target="_blank">
-                        <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1234567890" alt="Download on the App Store">
-                    </a>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-title">Quick Links</div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#faq" class="btn">❓ FAQ</a>
-                    <a href="privacy.html" class="btn">🔒 Privacy Policy</a>
-                </div>
-            </div>
-
-            <div class="section" id="faq">
-                <div class="section-title">Frequently Asked Questions</div>
-                <div class="contact-info">
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">How do I build a tower?</summary>
-                        <p style="padding: 10px; color: #666;">Pick a material at the bottom of the screen, then tap or click an open square beside the road. The carpenter walks over and builds. The second socket opens at wave 3: put another material into a tower and it becomes a new kind of tower.</p>
-                    </details>
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">I updated to version 2.0. Where are my old progress and VS Mode?</summary>
-                        <p style="padding: 10px; color: #666;">2.0 is a new game made from the ground up. The Solo, VS and Idle modes of the old version are gone, and old progress and saves cannot be carried over.</p>
-                    </details>
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">Do I need an internet connection?</summary>
-                        <p style="padding: 10px; color: #666;">No. The game is for one player and works offline. There are no ads and no purchases inside the game.</p>
-                    </details>
-                    <details>
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">How do I report a problem?</summary>
-                        <p style="padding: 10px; color: #666;">Send us an email or open an issue on GitHub; both are linked above. Please tell us which device you use, what you were doing and what happened. A screenshot helps.</p>
-                    </details>
-                </div>
-            </div>
-
-            <div class="footer">
-                <p>© 2025 PIXELATE TD. All rights reserved.</p>
-                <p style="margin-top: 8px;"><a href="privacy.html" style="color: #667eea; text-decoration: none;">Privacy Policy</a> | Response time: Within 24-48 hours</p>
-            </div>
+<main>
+<section class="intro">
+    <div class="wrap">
+        <div>
+        <p class="lead">
+            <span lang="en">You are a carpenter. Monsters are coming up the road to the castle, and only your towers can stop them. Pick a card after every wave, and no two runs play the same.</span>
+            <span lang="zh-Hant">你是一名木匠。通往城堡的路上來了一群怪物，能擋住牠們的只有你蓋的塔。每守住一波選一張卡，每一局的打法都會變。</span>
+            <span lang="ja">あなたは大工です。砦へ続く道をモンスターが進んできます。止められるのは、あなたが建てる塔だけです。波を守るたびにカードを1枚選ぶので、戦い方は毎回変わります。</span>
+        </p>
+            <p class="facts">
+                <span lang="en">Windows, macOS and Linux on Steam, iPhone and iPad on the App Store. For one player. No connection needed, no ads, nothing to buy inside the game.</span>
+                <span lang="zh-Hant">Steam 版支援 Windows、macOS、Linux，App Store 版支援 iPhone 和 iPad。單人遊玩，不需要連線，沒有廣告，遊戲內也沒有付費項目。</span>
+                <span lang="ja">Steam 版は Windows・macOS・Linux、App Store 版は iPhone と iPad に対応しています。ひとり用です。インターネット接続は不要で、広告もゲーム内の課金もありません。</span>
+            </p>
         </div>
-
-        <!-- Chinese Content -->
-        <div class="content" id="content-zh">
-            <p class="subtitle">需要協助？我們隨時為您服務！</p>
-
-            <div class="section">
-                <div class="section-title">聯絡資訊</div>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-details">
-                            <div class="contact-label">電子郵件支援</div>
-                            <div class="contact-value">
-                                <a href="mailto:unayung@gmail.com">unayung@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💬</div>
-                        <div class="contact-details">
-                            <div class="contact-label">GitHub 問題回報</div>
-                            <div class="contact-value">
-                                <a href="https://github.com/unayung/pixelate-web/issues" target="_blank">回報錯誤</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="app-store-section">
-                <p>🎮 下載 PIXELATE TD</p>
-                <div class="store-badges">
-                    <a href="https://apps.apple.com/app/6754314391" class="store-badge" target="_blank">
-                        <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/zh-tw?size=250x83&amp;releaseDate=1234567890" alt="下載於 App Store">
-                    </a>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-title">快速連結</div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#faq-zh" class="btn">❓ 常見問題</a>
-                    <a href="privacy.html" class="btn">🔒 隱私政策</a>
-                </div>
-            </div>
-
-            <div class="section" id="faq-zh">
-                <div class="section-title">常見問題</div>
-                <div class="contact-info">
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">怎麼蓋塔？</summary>
-                        <p style="padding: 10px; color: #666;">先在畫面下方選一種材料，再點路邊的空格，木匠就會走過去蓋。第 3 波開始會開放第二個插槽，再放一種材料進去，塔就會變成新的種類。</p>
-                    </details>
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">更新到 2.0 之後，以前的進度和對戰模式去哪了？</summary>
-                        <p style="padding: 10px; color: #666;">2.0 是從頭做過的新遊戲。舊版的無盡、對戰、放置三種模式已經拿掉，舊的進度和存檔也不能帶過來。</p>
-                    </details>
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">需要連上網路嗎？</summary>
-                        <p style="padding: 10px; color: #666;">不需要。這是單人遊戲，離線就能玩，沒有廣告，遊戲內也沒有付費項目。</p>
-                    </details>
-                    <details>
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">遇到問題要怎麼回報？</summary>
-                        <p style="padding: 10px; color: #666;">寄電子郵件，或在 GitHub 上回報，連結都在上面。請告訴我們你用的裝置、當時在做什麼、發生了什麼事，附上截圖會更好查。</p>
-                    </details>
-                </div>
-            </div>
-
-            <div class="footer">
-                <p>© 2025 PIXELATE TD. 版權所有。</p>
-                <p style="margin-top: 8px;"><a href="privacy.html" style="color: #667eea; text-decoration: none;">隱私政策</a> | 回覆時間：24-48小時內</p>
-            </div>
-        </div>
-
-        <!-- Japanese Content -->
-        <div class="content" id="content-ja">
-            <p class="subtitle">お困りですか？サポートいたします！</p>
-
-            <div class="section">
-                <div class="section-title">お問い合わせ</div>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-details">
-                            <div class="contact-label">メールサポート</div>
-                            <div class="contact-value">
-                                <a href="mailto:unayung@gmail.com">unayung@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💬</div>
-                        <div class="contact-details">
-                            <div class="contact-label">GitHub Issues</div>
-                            <div class="contact-value">
-                                <a href="https://github.com/unayung/pixelate-web/issues" target="_blank">バグを報告</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="app-store-section">
-                <p>🎮 PIXELATE TD をダウンロード</p>
-                <div class="store-badges">
-                    <a href="https://apps.apple.com/app/6754314391" class="store-badge" target="_blank">
-                        <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83&amp;releaseDate=1234567890" alt="App Store でダウンロード">
-                    </a>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-title">クイックリンク</div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#faq-ja" class="btn">❓ よくある質問</a>
-                    <a href="privacy.html" class="btn">🔒 プライバシーポリシー</a>
-                </div>
-            </div>
-
-            <div class="section" id="faq-ja">
-                <div class="section-title">よくある質問</div>
-                <div class="contact-info">
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">塔はどうやって建てますか？</summary>
-                        <p style="padding: 10px; color: #666;">画面の下で材料を選び、道ばたの空いているマスをタップまたはクリックします。大工が歩いていって塔を建てます。第3波から2つ目のスロットが開き、別の材料を入れると塔が新しい種類に変わります。</p>
-                    </details>
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">2.0 に更新したら、前の進み具合と対戦モードがなくなりました。</summary>
-                        <p style="padding: 10px; color: #666;">2.0 は一から作り直した新しいゲームです。前のバージョンのソロ、対戦、放置の3つのモードはなくなり、進み具合とセーブデータは引き継げません。</p>
-                    </details>
-                    <details style="margin-bottom: 15px;">
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">インターネット接続は必要ですか？</summary>
-                        <p style="padding: 10px; color: #666;">必要ありません。ひとり用のゲームで、オフラインで遊べます。広告もゲーム内の課金もありません。</p>
-                    </details>
-                    <details>
-                        <summary style="cursor: pointer; font-weight: 600; padding: 10px;">問題を報告するには？</summary>
-                        <p style="padding: 10px; color: #666;">メールか GitHub でお知らせください。リンクは上にあります。お使いのデバイス、何をしていたか、何が起きたかを書いていただけると助かります。スクリーンショットもあると調べやすくなります。</p>
-                    </details>
-                </div>
-            </div>
-
-            <div class="footer">
-                <p>© 2025 PIXELATE TD. All rights reserved.</p>
-                <p style="margin-top: 8px;"><a href="privacy.html" style="color: #667eea; text-decoration: none;">プライバシーポリシー</a> | 返信時間：24〜48時間以内</p>
-            </div>
-        </div>
-        </div>
-
-        <div class="screenshot-column">
-            <div class="game-preview">
-                <img src="shot-compressed.png" alt="PIXELATE TD Game Screenshot">
-            </div>
+        <div class="get">
+            <a class="btn hot" href="https://store.steampowered.com/app/4134990/"><span lang="en">Get it on Steam</span><span lang="zh-Hant">在 Steam 購買</span><span lang="ja">Steam で購入</span></a>
+            <a class="btn" href="https://apps.apple.com/app/id6754314391"><span lang="en">Get it on the App Store</span><span lang="zh-Hant">在 App Store 購買</span><span lang="ja">App Store で購入</span></a>
+            <a class="btn" href="https://store.steampowered.com/app/4139620/"><span lang="en">Try the free demo</span><span lang="zh-Hant">免費試玩版</span><span lang="ja">無料体験版</span></a>
         </div>
     </div>
+</section>
 
-    <script>
-        function switchLanguage(lang) {
-            // Hide all content
-            document.querySelectorAll('.content').forEach(el => {
-                el.classList.remove('active');
-            });
+<section class="bench" id="towers">
+    <div class="wrap">
+        <div class="say">
+            <h2><span lang="en">Two materials make a tower</span><span lang="zh-Hant">兩種材料，一種塔</span><span lang="ja">材料2つで塔ひとつ</span></h2>
+            <p>
+                <span lang="en">Every tower has sockets, and what you put into them decides what it is. The order matters too. Try it here.</span>
+                <span lang="zh-Hant">每座塔有插槽，放進去的材料決定它是什麼塔，先後順序也有差別。在這裡放放看。</span>
+                <span lang="ja">塔にはスロットがあり、入れた材料で塔の種類が決まります。順番も大事です。ここで試せます。</span>
+            </p>
+        </div>
+        <div class="stage" aria-hidden="true">
+            <img id="tower" src="art/t-fire-wood.png" alt="">
+            <i id="carpenter"></i>
+        </div>
+        <form class="sockets">
+            <fieldset>
+                <legend><span lang="en">First socket</span><span lang="zh-Hant">第一個插槽</span><span lang="ja">1つ目のスロット</span></legend>
+                <div class="tray" id="first"></div>
+            </fieldset>
+            <fieldset>
+                <legend><span lang="en">Second socket</span><span lang="zh-Hant">第二個插槽</span><span lang="ja">2つ目のスロット</span></legend>
+                <div class="tray" id="second"></div>
+            </fieldset>
+            <button type="button" class="btn small" id="swap"><span lang="en">Swap the order</span><span lang="zh-Hant">順序對調</span><span lang="ja">順番を入れ替える</span></button>
+        </form>
+        <div class="paper result" aria-live="polite">
+            <h3 id="name">Wildfire Cage</h3>
+            <p id="what">Sets six enemies on fire at once.</p>
+        </div>
+    </div>
+</section>
 
-            // Remove active class from all buttons
-            document.querySelectorAll('.language-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+<section class="camera">
+    <div class="wrap">
+        <h2><span lang="en">Look from above, or from among the towers</span><span lang="zh-Hant">從上面看，也能站在塔中間看</span><span lang="ja">真上からも、塔のあいだからも</span></h2>
+        <p>
+            <span lang="en">All the way out, you see a flat map. As you zoom in, the towers and figures rise from the ground until you stand between them. This is one moment of a fight, seen from four distances.</span>
+            <span lang="zh-Hant">鏡頭拉到最遠是平面地圖。慢慢拉近，角色和塔就立起來，最後你會站在它們中間。下面是同一場戰鬥的同一刻，從四個距離看。</span>
+            <span lang="ja">カメラをいちばん遠くにすると平らな地図になります。近づけるにつれて塔や人物が立ち上がり、最後はそのあいだに立ちます。下は同じ戦いの同じ瞬間を、4つの距離から見たものです。</span>
+        </p>
+        <div class="steps" role="group" id="views">
+            <button type="button" class="btn small" aria-pressed="true"><span lang="en">From above</span><span lang="zh-Hant">俯視</span><span lang="ja">真上</span></button>
+            <button type="button" class="btn small" aria-pressed="false">45°</button>
+            <button type="button" class="btn small" aria-pressed="false">30°</button>
+            <button type="button" class="btn small" aria-pressed="false"><span lang="en">Among them</span><span lang="zh-Hant">塔群裡</span><span lang="ja">塔のあいだ</span></button>
+        </div>
+        <img class="shot" id="view" data-src="art/view1.*.webp" src="art/view1.en.webp" width="1920" height="1080" alt="">
+    </div>
+</section>
 
-            // Show selected content
-            document.getElementById('content-' + lang).classList.add('active');
+<section class="pair">
+    <div class="wrap">
+        <article>
+            <img class="shot" data-src="art/cards.*.webp" src="art/cards.en.webp" width="1920" height="1080" alt="" loading="lazy">
+            <h2><span lang="en">A card after every wave</span><span lang="zh-Hant">每守住一波，選一張卡</span><span lang="ja">波を守るたびにカードを1枚</span></h2>
+            <p>
+                <span lang="en">Cards change how your towers fight, and they work best with the towers you already have. When a run is lost you keep the orbs you earned. In the workshop they unlock new cards and starting materials.</span>
+                <span lang="zh-Hant">卡片會改變塔的打法，和你手上的塔搭得起來才有用。這一局輸了，賺到的寶珠會留下，可以在工坊解鎖新的卡片和起手材料。</span>
+                <span lang="ja">カードは塔の戦い方を変えます。今ある塔に合うカードほど役に立ちます。負けても、手に入れたオーブは残ります。工房で新しいカードや最初の材料を解放できます。</span>
+            </p>
+        </article>
+        <article>
+            <img class="shot" data-src="art/story.*.webp" src="art/story.en.webp" width="1920" height="1080" alt="" loading="lazy">
+            <h2><span lang="en">Why a carpenter</span><span lang="zh-Hant">為什麼是木匠</span><span lang="ja">なぜ大工なのか</span></h2>
+            <p>
+                <span lang="en">A pink flower has grown out of the Great Forge, and it only grows on iron. It covered the soldiers' swords and armor and turned them against their owners. A wooden watchtower by the road was untouched, so Captain Rowan came to you.</span>
+                <span lang="zh-Hant">大熔爐裡長出一種粉紅色的怪花，專門長在鐵上面。士兵的劍和盔甲長滿了花，反過來打自己人。只有路邊一座木頭哨塔好好的，柏隊長於是找上了你。</span>
+                <span lang="ja">大溶鉱炉から、鉄にだけ生えるピンク色の花が広がりました。兵士の剣や鎧は花に覆われ、持ち主に襲いかかります。無事だったのは、道ばたの木の見張り塔だけでした。そこでカシワ隊長は、大工のあなたを訪ねます。</span>
+            </p>
+        </article>
+    </div>
+</section>
 
-            // Activate selected button
-            event.target.classList.add('active');
-        }
-    </script>
+<section class="support" id="support">
+    <div class="wrap">
+        <div class="paper" id="faq">
+            <h2><span lang="en">Questions</span><span lang="zh-Hant">常見問題</span><span lang="ja">よくある質問</span></h2>
+            <details open>
+                <summary><span lang="en">How do I build a tower?</span><span lang="zh-Hant">怎麼蓋塔？</span><span lang="ja">塔はどうやって建てますか？</span></summary>
+                <p>
+                    <span lang="en">Pick a material at the bottom of the screen, then tap or click an open square beside the road. The carpenter walks over and builds. The second socket opens at wave 3: put another material into a tower and it becomes a new kind of tower.</span>
+                    <span lang="zh-Hant">先在畫面下方選一種材料，再點路邊的空格，木匠就會走過去蓋。第 3 波開始會開放第二個插槽，再放一種材料進去，塔就會變成新的種類。</span>
+                    <span lang="ja">画面の下で材料を選び、道ばたの空いているマスをタップまたはクリックします。大工が歩いていって塔を建てます。第3波から2つ目のスロットが開き、別の材料を入れると塔が新しい種類に変わります。</span>
+                </p>
+            </details>
+            <details>
+                <summary><span lang="en">I updated to version 2.0. Where are my old progress and VS Mode?</span><span lang="zh-Hant">更新到 2.0 之後，以前的進度和對戰模式去哪了？</span><span lang="ja">2.0 に更新したら、前の進み具合と対戦モードがなくなりました。</span></summary>
+                <p>
+                    <span lang="en">2.0 is a new game made from the ground up. The Solo, VS and Idle modes of the old version are gone, and old progress and saves cannot be carried over.</span>
+                    <span lang="zh-Hant">2.0 是從頭做過的新遊戲。舊版的無盡、對戰、放置三種模式已經拿掉，舊的進度和存檔也不能帶過來。</span>
+                    <span lang="ja">2.0 は一から作り直した新しいゲームです。前のバージョンのソロ、対戦、放置の3つのモードはなくなり、進み具合とセーブデータは引き継げません。</span>
+                </p>
+            </details>
+            <details>
+                <summary><span lang="en">Do I need an internet connection?</span><span lang="zh-Hant">需要連上網路嗎？</span><span lang="ja">インターネット接続は必要ですか？</span></summary>
+                <p>
+                    <span lang="en">No. The game is for one player and works offline. There are no ads and no purchases inside the game.</span>
+                    <span lang="zh-Hant">不需要。這是單人遊戲，離線就能玩，沒有廣告，遊戲內也沒有付費項目。</span>
+                    <span lang="ja">必要ありません。ひとり用のゲームで、オフラインで遊べます。広告もゲーム内の課金もありません。</span>
+                </p>
+            </details>
+            <details>
+                <summary><span lang="en">What should I write when I report a problem?</span><span lang="zh-Hant">回報問題時要寫什麼？</span><span lang="ja">問題を報告するときは何を書けばいいですか？</span></summary>
+                <p>
+                    <span lang="en">Which device you use, what you were doing and what happened. A screenshot helps.</span>
+                    <span lang="zh-Hant">你用的裝置、當時在做什麼、發生了什麼事。附上截圖會更好查。</span>
+                    <span lang="ja">お使いのデバイス、何をしていたか、何が起きたかを書いてください。スクリーンショットもあると調べやすくなります。</span>
+                </p>
+            </details>
+        </div>
+        <div class="contact">
+            <h2><span lang="en">Support</span><span lang="zh-Hant">支援</span><span lang="ja">サポート</span></h2>
+            <p>
+                <span lang="en">Something wrong, or an idea for the game? Write to us. We answer within 24 to 48 hours.</span>
+                <span lang="zh-Hant">遇到問題，或是對遊戲有想法，都可以寫信來。我們會在 24 到 48 小時內回覆。</span>
+                <span lang="ja">困ったことやご意見があれば、お知らせください。24〜48時間以内に返信します。</span>
+            </p>
+            <a class="btn" href="mailto:unayung@gmail.com"><span lang="en">Send an email</span><span lang="zh-Hant">寄電子郵件</span><span lang="ja">メールを送る</span></a>
+            <a class="btn" href="https://github.com/unayung/pixelate-web/issues"><span lang="en">Report on GitHub</span><span lang="zh-Hant">在 GitHub 回報</span><span lang="ja">GitHub で報告</span></a>
+            <p class="mail">unayung@gmail.com</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>© 2025-2026 Pixelate TD</span>
+        <a href="privacy.html" id="privacy"><span lang="en">Privacy policy</span><span lang="zh-Hant">隱私權政策</span><span lang="ja">プライバシーポリシー</span></a>
+    </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

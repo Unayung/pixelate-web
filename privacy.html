@@ -1,202 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - PIXELATE TD</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            color: #333;
-        }
-
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .logo {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 32px;
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-
-        .last-updated {
-            color: #666;
-            font-size: 14px;
-            font-style: italic;
-        }
-
-        .language-selector {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-
-        .language-btn {
-            padding: 8px 16px;
-            background: #f8f9fa;
-            border: 2px solid transparent;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .language-btn:hover {
-            background: #e9ecef;
-        }
-
-        .language-btn.active {
-            background: #667eea;
-            color: white;
-            border-color: #667eea;
-        }
-
-        .content {
-            display: none;
-        }
-
-        .content.active {
-            display: block;
-        }
-
-        h2 {
-            color: #667eea;
-            font-size: 24px;
-            margin: 30px 0 15px 0;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e9ecef;
-        }
-
-        h3 {
-            color: #764ba2;
-            font-size: 18px;
-            margin: 20px 0 10px 0;
-        }
-
-        p {
-            line-height: 1.8;
-            margin-bottom: 15px;
-            color: #555;
-        }
-
-        ul {
-            margin: 15px 0 15px 30px;
-            line-height: 1.8;
-        }
-
-        li {
-            margin-bottom: 10px;
-            color: #555;
-        }
-
-        .highlight-box {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px;
-        }
-
-        .highlight-box h3 {
-            margin-top: 0;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 24px;
-            background: #667eea;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: all 0.3s;
-        }
-
-        .back-link:hover {
-            background: #764ba2;
-            transform: translateY(-2px);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #e9ecef;
-            color: #666;
-            font-size: 14px;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 30px 20px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-
-            h2 {
-                font-size: 20px;
-            }
-
-            .logo {
-                font-size: 36px;
-            }
-        }
-    </style>
+    <meta name="theme-color" content="#24151f">
+    <link rel="icon" href="art/icon.png">
+    <link rel="stylesheet" href="site.css">
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="logo">🏰</div>
-            <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: December 29, 2026</p>
-        </div>
-
-        <div class="language-selector">
-            <button class="language-btn active" onclick="switchLanguage('en')">English</button>
-            <button class="language-btn" onclick="switchLanguage('zh')">中文</button>
-            <button class="language-btn" onclick="switchLanguage('ja')">日本語</button>
-        </div>
+<body class="policy">
+    <div class="wrap">
+        <nav class="top">
+            <a class="btn small" href="index.html">Pixelate TD</a>
+            <span class="langs">
+                <a class="btn small" href="?lang=en" data-lang="en">English</a>
+                <a class="btn small" href="?lang=zh" data-lang="zh">中文</a>
+                <a class="btn small" href="?lang=ja" data-lang="ja">日本語</a>
+            </span>
+        </nav>
+        <main class="paper">
+        <h1><span lang="en">Privacy policy</span><span lang="zh-Hant">隱私權政策</span><span lang="ja">プライバシーポリシー</span></h1>
+        <p class="last-updated"><span lang="en">Last updated: December 30, 2026</span><span lang="zh-Hant">最後更新：2026 年 12 月 30 日</span><span lang="ja">最終更新：2026年12月30日</span></p>
 
         <!-- English Content -->
         <div class="content active" id="content-en">
@@ -226,7 +50,7 @@
             <p>The demo on Steam has a button that opens the store page of the full game. Nothing is sent when you do not press it.</p>
 
             <h2>5. Children</h2>
-            <p>The game is suitable for children. It collects no data from anyone, has no chat, no ads and no purchases inside the game.</p>
+            <p>The game collects no data from anyone, children included. It has no chat, no ads and no purchases inside the game.</p>
 
             <h2>6. Versions before 2.0</h2>
             <p>Versions with a number that begins with 1, including the web version and the Android version, had these features:</p>
@@ -245,10 +69,6 @@
                 <li>Email: <a href="mailto:unayung@gmail.com">unayung@gmail.com</a></li>
                 <li>GitHub: <a href="https://github.com/unayung/pixelate-web/issues" target="_blank">Report an issue</a></li>
             </ul>
-
-            <div style="text-align: center;">
-                <a href="index.html" class="back-link">← Back to Support</a>
-            </div>
         </div>
 
         <!-- Chinese Content -->
@@ -279,7 +99,7 @@
             <p>Steam 試玩版有一個按鈕會打開完整版的商店頁。你沒有按，就不會傳送任何東西。</p>
 
             <h2>5. 兒童</h2>
-            <p>這款遊戲適合兒童。它不收集任何人的資料，沒有聊天、沒有廣告，遊戲內也沒有任何付費項目。</p>
+            <p>這款遊戲不收集任何人的資料，兒童也一樣。遊戲沒有聊天、沒有廣告，遊戲內也沒有任何付費項目。</p>
 
             <h2>6. 2.0 之前的版本</h2>
             <p>版本號以 1 開頭的版本，包括網頁版和 Android 版，有以下功能：</p>
@@ -298,10 +118,6 @@
                 <li>電子郵件：<a href="mailto:unayung@gmail.com">unayung@gmail.com</a></li>
                 <li>GitHub：<a href="https://github.com/unayung/pixelate-web/issues" target="_blank">回報問題</a></li>
             </ul>
-
-            <div style="text-align: center;">
-                <a href="index.html" class="back-link">← 返回支援頁面</a>
-            </div>
         </div>
 
         <!-- Japanese Content -->
@@ -332,7 +148,7 @@
             <p>Steam の体験版には、製品版のストアページを開くボタンがあります。押さない限り、何も送信されません。</p>
 
             <h2>5. お子様について</h2>
-            <p>お子様にも遊んでいただけます。どなたのデータも収集せず、チャットも広告もゲーム内の課金もありません。</p>
+            <p>お子様を含め、どなたのデータも収集しません。チャットも広告もゲーム内の課金もありません。</p>
 
             <h2>6. 2.0 より前のバージョン</h2>
             <p>番号が 1 で始まるバージョン（ウェブ版と Android 版を含む）には、次の機能がありました。</p>
@@ -351,35 +167,10 @@
                 <li>メール：<a href="mailto:unayung@gmail.com">unayung@gmail.com</a></li>
                 <li>GitHub：<a href="https://github.com/unayung/pixelate-web/issues" target="_blank">問題を報告</a></li>
             </ul>
-
-            <div style="text-align: center;">
-                <a href="index.html" class="back-link">← サポートに戻る</a>
-            </div>
         </div>
 
-        <div class="footer">
-            <p>© 2024 PIXELATE TD. All rights reserved.</p>
-        </div>
+    </main>
     </div>
-
-    <script>
-        function switchLanguage(lang) {
-            // Hide all content
-            document.querySelectorAll('.content').forEach(el => {
-                el.classList.remove('active');
-            });
-
-            // Remove active class from all buttons
-            document.querySelectorAll('.language-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-
-            // Show selected content
-            document.getElementById('content-' + lang).classList.add('active');
-
-            // Activate selected button
-            event.target.classList.add('active');
-        }
-    </script>
+    <script src="site.js"></script>
 </body>
 </html>
