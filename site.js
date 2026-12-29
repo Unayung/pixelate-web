@@ -83,14 +83,19 @@ function name() {
     $('swap').disabled = pick.first === pick.second;
 }
 
+// The picture on show stays until the next one has arrived.
+const loaded = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+
 // Three blows of the hammer, a third of the tower with each.
 let job = 0;
 async function build() {
     const mine = ++job, tower = $('tower'), man = $('carpenter');
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const pose = (n) => { man.style.backgroundPositionX = `${-156 * n}px`; };
+    const src = `art/t-${pick.first}-${pick.second}.png`;
     name();
-    tower.src = `art/t-${pick.first}-${pick.second}.png`;
+    await loaded(src); if (mine !== job) return;
+    tower.src = src;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         tower.style.clipPath = 'inset(100% 0 0)';
         for (const left of [66, 33, 0]) {
@@ -115,11 +120,13 @@ if ($('tower')) {
         $(socket).addEventListener('change', (e) => { pick[socket] = e.target.value; build(); });
     }
     $('swap').addEventListener('click', () => { [pick.first, pick.second] = [pick.second, pick.first]; build(); });
+    addEventListener('load', () => Object.keys(TOWERS.en).forEach((t) => loaded(`art/t-${t}.png`)));
     const steps = [...$('views').children];
     steps.forEach((b, n) => b.addEventListener('click', () => {
         steps.forEach((s) => s.setAttribute('aria-pressed', s === b));
         $('view').dataset.src = `art/view${n + 1}.*.webp`;
-        $('view').src = `art/view${n + 1}.${lang}.webp`;
+        const src = `art/view${n + 1}.${lang}.webp`;
+        loaded(src).then(() => { if (b.getAttribute('aria-pressed') === 'true' && src.includes(`.${lang}.`)) $('view').src = src; });
     }));
 }
 show();
